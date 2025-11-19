@@ -15,24 +15,23 @@ showButton.addEventListener("click", () => {
 
 const myLibrary = [];
 
-function Book(title, pages, author, read, id) {
-  if (!new.target) {
-    throw Error("You must use the 'new' operator to call the constructor");
+class Book {
+  constructor(title, pages, author, read, id) {
+    this.title = title;
+    this.pages = pages;
+    this.author = author;
+    this.read = read;
+    this.id = id;
   }
-  this.title = title;
-  this.pages = pages;
-  this.author = author;
-  this.read = read;
-  this.id = id;
-}
 
-Book.prototype.getStatus = function () {
-  if (this.read === "Currently Reading") {
-    this.read = "Finished";
-  } else {
-    this.read = "Currently Reading";
-  }
-};
+  getStatus = () => {
+    if (this.read === "Currently Reading") {
+      this.read = "Finished";
+    } else {
+      this.read = "Currently Reading";
+    }
+  };
+}
 
 function addBookToLibrary(title, pages, author, read) {
   const book = new Book(title, pages, author, read);
