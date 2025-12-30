@@ -4,6 +4,11 @@ const showButton = document.querySelector("#show-dialog");
 const closeButton = document.querySelector("#btn");
 const bookInfo = document.querySelector(".book_info");
 const exitButton = document.querySelector("#exit-button");
+const inputTitle = document.getElementById("title");
+const inputPages = document.getElementById("pages");
+const inputAuthor = document.getElementById("author");
+const inputRead = document.getElementById("read");
+const inputRadio = document.querySelectorAll('input[name="read"]');
 
 exitButton.addEventListener("click", () => {
   dialog.close();
@@ -12,6 +17,22 @@ exitButton.addEventListener("click", () => {
 showButton.addEventListener("click", () => {
   dialog.showModal();
 });
+
+function setErrorMessage(ele, msg) {
+  ele.addEventListener("invalid", () => {
+    ele.setCustomValidity(`Please enter ${msg}.`);
+  });
+
+  ele.addEventListener("input", () => {
+    ele.setCustomValidity("");
+  });
+}
+
+setErrorMessage(inputTitle, "title");
+
+setErrorMessage(inputPages, "pages");
+
+setErrorMessage(inputAuthor, "author");
 
 const myLibrary = [];
 
@@ -121,6 +142,7 @@ displayLibrary(myLibrary);
 
 bookInfo.addEventListener("submit", (e) => {
   e.preventDefault();
+
   dialog.close();
   const newBook = new FormData(bookInfo);
   addBookToLibrary(
